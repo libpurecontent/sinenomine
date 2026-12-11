@@ -328,6 +328,9 @@ class sinenomine
 			$this->mainHtml .= $this->{$this->action} ();
 		}
 		
+		# Surround the HTML with a div for CSS namespacing; see also getContentCss ()
+		$this->mainHtml = "\n\n\n\t<div id=\"sinenomine\">\n\n" . $this->mainHtml . "\n\t</div>";
+		
 		# Surround the mainHtml with a div
 		if ($this->settings['gui']) {$this->mainHtml = "\n\n\n\t<div id=\"content\">\n\n" . $this->mainHtml . "\n\t</div>";}
 		
@@ -2472,77 +2475,77 @@ class sinenomine
 		# Define the HTML
 		$html  = '
 			/* Links */
-			a {text-decoration: none;}
-			a:hover {text-decoration: underline;}
+			#sinenomine a {text-decoration: none;}
+			#sinenomine a:hover {text-decoration: underline;}
 			/* Lists */
-			ul li {margin-top: 3px;}
-			ul.spaced li, li.spaced {margin-top: 12px;}
-			ul.normal li, li.normal {margin-top: 3px;}
+			#sinenomine ul li {margin-top: 3px;}
+			#sinenomine ul.spaced li, #sinenomine li.spaced {margin-top: 12px;}
+			#sinenomine ul.normal li, #sinenomine li.normal {margin-top: 3px;}
 			/* Forms */
-			fieldset {border: 0; padding: 0;}
-			td {padding: 10px 2px 0;}
-			.error, .warning {color: red;}
-			.comment {color: gray;}
-			input, select, textarea, option, td.data label {color: #603;}
-			.maintable {font-weight: bold;}
-			.tallis {font-size: 16px; font-weight: bold; color: blue; filter: shadow(color=gold, strength=10); height: 30px;}
+			#sinenomine fieldset {border: 0; padding: 0;}
+			#sinenomine td {padding: 10px 2px 0;}
+			#sinenomine .error, #sinenomine .warning {color: red;}
+			#sinenomine .comment {color: gray;}
+			#sinenomine input, #sinenomine select, #sinenomine textarea, #sinenomine option, #sinenomine td.data label {color: #603;}
+			#sinenomine .maintable {font-weight: bold;}
+			#sinenomine .tallis {font-size: 16px; font-weight: bold; color: blue; filter: shadow(color=gold, strength=10); height: 30px;}
 			/* Summary table */
-			table.sinenomine {background-color: #fff; border: 1px solid #dcdcdc;}
-			table.sinenomine th, table.sinenomine td {padding: 4px 4px;}
-			table.sinenomine th, table.sinenomine th a {vertical-align: top; background-color: #7397dd; color: #fff; text-align: left;}
-			table.sinenomine th a {display: block;}
-			table.sinenomine th a.selected {background-color: #36c}
-			table.sinenomine th span.orderby {background-color: brown;}
-			table.sinenomine td {background-color: #ebeff4; border-bottom: 1px solid #dcdcdc;}
-			table.sinenomine tr:hover td {background-color: #eaeafa;}
-			table.sinenomine tr.Field td, table.sinenomine tr.Type td, table.sinenomine tr.Null td, table.sinenomine tr.Key td, table.sinenomine tr.Extra td, table.sinenomine tr.Privileges td, table.sinenomine tr.Comment td, table.sinenomine tr.Collation td, table.sinenomine tr.Default td {padding: 1px 4px; color: #777; font-size: 0.93em; vertical-align: top; text-align: left;}
-			table.sinenomine td.key a {display: block;}
-			table.sinenomine, table.lines {margin-top: 1.2em;}
-			table.sinenomine th.text {min-width: 300px;}
-			table.sinenomine td {text-align: left;}
+			#sinenomine table.sinenomine {background-color: #fff; border: 1px solid #dcdcdc;}
+			#sinenomine table.sinenomine th, #sinenomine table.sinenomine td {padding: 4px 4px;}
+			#sinenomine table.sinenomine th, #sinenomine table.sinenomine th a {vertical-align: top; background-color: #7397dd; color: #fff; text-align: left;}
+			#sinenomine table.sinenomine th a {display: block;}
+			#sinenomine table.sinenomine th a.selected {background-color: #36c}
+			#sinenomine table.sinenomine th span.orderby {background-color: brown;}
+			#sinenomine table.sinenomine td {background-color: #ebeff4; border-bottom: 1px solid #dcdcdc;}
+			#sinenomine table.sinenomine tr:hover td {background-color: #eaeafa;}
+			#sinenomine table.sinenomine tr.Field td, #sinenomine table.sinenomine tr.Type td, #sinenomine table.sinenomine tr.Null td, #sinenomine table.sinenomine tr.Key td, #sinenomine table.sinenomine tr.Extra td, #sinenomine table.sinenomine tr.Privileges td, #sinenomine table.sinenomine tr.Comment td, #sinenomine table.sinenomine tr.Collation td, #sinenomine table.sinenomine tr.Default td {padding: 1px 4px; color: #777; font-size: 0.93em; vertical-align: top; text-align: left;}
+			#sinenomine table.sinenomine td.key a {display: block;}
+			#sinenomine table.sinenomine, #sinenomine table.lines {margin-top: 1.2em;}
+			#sinenomine table.sinenomine th.text {min-width: 300px;}
+			#sinenomine table.sinenomine td {text-align: left;}
 			/* Lines table style */
-			table.lines {border-collapse: collapse; /* width: 95%; */}
-			.lines td, .lines th {border-bottom: 1px solid #e9e9e9; padding: 6px 4px 2px; vertical-align: top; text-align: left;}
+			#sinenomine table.lines {border-collapse: collapse; /* width: 95%; */}
+			#sinenomine .lines td, #sinenomine .lines th {border-bottom: 1px solid #e9e9e9; padding: 6px 4px 2px; vertical-align: top; text-align: left;}
 			/* .lines td:first-child, .lines th:first-child {width: 150px;} */
-			.lines tr:first-child {border-top: 1px solid #e9e9e9;}
-			.lines td h3 {text-align: left; padding-top: 20px;}
-			.lines p {text-align: left;}
-			.lines td.noline {border-bottom: 0;}
-			table.compressed td {padding: 0 4px;}
-			table.spaced td {padding: 8px 4px;}
-			table.alternate tr:nth-child(odd) td {background-color: #d8e7e9;}
-			table.lines.regulated td.key {width: 150px;}
-			.lines td.noline, table.noline td, table.lines.noline tr:first-child {border-bottom: 0; border-top: 0;}
-			table.rightkey td.key {text-align: right;}
+			#sinenomine .lines tr:first-child {border-top: 1px solid #e9e9e9;}
+			#sinenomine .lines td h3 {text-align: left; padding-top: 20px;}
+			#sinenomine .lines p {text-align: left;}
+			#sinenomine .lines td.noline {border-bottom: 0;}
+			#sinenomine table.compressed td {padding: 0 4px;}
+			#sinenomine table.spaced td {padding: 8px 4px;}
+			#sinenomine table.alternate tr:nth-child(odd) td {background-color: #d8e7e9;}
+			#sinenomine table.lines.regulated td.key {width: 150px;}
+			#sinenomine .lines td.noline, #sinenomine table.noline td, #sinenomine table.lines.noline tr:first-child {border-bottom: 0; border-top: 0;}
+			#sinenomine table.rightkey td.key {text-align: right;}
 			/* Graybox */
-			div.graybox {border: 1px solid #ddd; padding: 10px 15px; margin: 0 10px 10px 0; background-color: #fcfcfc;}
-			div.graybox:hover {background-color: #fafafa; border-color: #aaa;}
-			div.graybox h2, div.graybox h3 {margin-top: 0.4em;}
-			div.graybox p {text-align: left; margin-top: 10px;}
+			#sinenomine div.graybox {border: 1px solid #ddd; padding: 10px 15px; margin: 0 10px 10px 0; background-color: #fcfcfc;}
+			#sinenomine div.graybox:hover {background-color: #fafafa; border-color: #aaa;}
+			#sinenomine div.graybox h2, #sinenomine div.graybox h3 {margin-top: 0.4em;}
+			#sinenomine div.graybox p {text-align: left; margin-top: 10px;}
 			/* Pagination */
-			p.paginationsummary {padding-bottom: 0; margin-bottom: 0; margin-top: 2em;}
-			p.paginationlist {padding-top: 0; margin-top: 0.5em; line-height: 1.8em;}
-			p.paginationlist span {display: none;}
+			#sinenomine p.paginationsummary {padding-bottom: 0; margin-bottom: 0; margin-top: 2em;}
+			#sinenomine p.paginationlist {padding-top: 0; margin-top: 0.5em; line-height: 1.8em;}
+			#sinenomine p.paginationlist span {display: none;}
 			p.paginationlist a {color: #333;}
 			p.paginationlist a, p.paginationlist strong {padding: 1px 5px; border: 1px solid #ccc;}
 			p.paginationlist strong {border-color: #333;}
 			p.paginationlist a.selected {background-color: #ddd;}
 			p.paginationlist a:hover {border-color: #6100c1; background-color: #f0e1ff; text-decoration: none;}
 			/* Icons */
-			a.action {padding: 10px; background-repeat: no-repeat; background-position: 4px center; padding: 3px 4px 3px 24px; white-space: no-wrap;}
-			a.button {background-color: #f7f7f7; border: 1px solid #ddd; -moz-border-radius: 3px; margin-right: 1px;}
-			a.button:hover {background-color: #fafafa; border-color: #aaa;}
-			a.add {background-image: url(/images/icons/add.png);}
-			a.clone {background-image: url(/images/icons/application_double.png);}
-			a.delete {background-image: url(/images/icons/cross.png);}
-			a.edit {background-image: url(/images/icons/page_white_edit.png);}
-			a.export {background-image: url(/images/icons/application_view_columns.png);}
-			a.list {background-image: url(/images/icons/application_view_detail.png);}
-			a.quicklist {background-image: url(/images/icons/application_side_list.png);}
-			a.view {background-image: url(/images/icons/page.png);}
+			#sinenomine a.action {padding: 10px; background-repeat: no-repeat; background-position: 4px center; padding: 3px 4px 3px 24px; white-space: no-wrap;}
+			#sinenomine a.button {background-color: #f7f7f7; border: 1px solid #ddd; -moz-border-radius: 3px; margin-right: 1px;}
+			#sinenomine a.button:hover {background-color: #fafafa; border-color: #aaa;}
+			#sinenomine a.add {background-image: url(/images/icons/add.png);}
+			#sinenomine a.clone {background-image: url(/images/icons/application_double.png);}
+			#sinenomine a.delete {background-image: url(/images/icons/cross.png);}
+			#sinenomine a.edit {background-image: url(/images/icons/page_white_edit.png);}
+			#sinenomine a.export {background-image: url(/images/icons/application_view_columns.png);}
+			#sinenomine a.list {background-image: url(/images/icons/application_view_detail.png);}
+			#sinenomine a.quicklist {background-image: url(/images/icons/application_side_list.png);}
+			#sinenomine a.view {background-image: url(/images/icons/page.png);}
 			/* Field limiting */
-			div.limitfields {margin-top: 10px; border: 1px solid #ddd; padding: 2px 10px;}
-			div.limitfields table.checkboxcolumns td {padding-top: 0; vertical-align: top;}
+			#sinenomine div.limitfields {margin-top: 10px; border: 1px solid #ddd; padding: 2px 10px;}
+			#sinenomine div.limitfields table.checkboxcolumns td {padding-top: 0; vertical-align: top;}
 		';
 		
 		# Add the surrounding tags if required
